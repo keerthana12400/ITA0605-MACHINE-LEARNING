@@ -1,0 +1,103 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyP2xsW1lYj4X6NXW/Rlxgjl",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/keerthana12400/ITA0605-MACHINE-LEARNING/blob/main/EXP-5ipynb\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "CSOQv66EHvQU",
+        "outputId": "fa37125b-b52a-41cd-d548-4b498c679a29"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Actual Values: [0 0]\n",
+            "Predicted Values: [1 1]\n",
+            "Accuracy: 0.0\n",
+            "New Sample Prediction: 1\n"
+          ]
+        }
+      ],
+      "source": [
+        "\n",
+        "# Implementation of K-Nearest Neighbours (K-NN)\n",
+        "\n",
+        "import numpy as np\n",
+        "from sklearn.neighbors import KNeighborsClassifier\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.metrics import accuracy_score\n",
+        "\n",
+        "# Sample dataset\n",
+        "X = np.array([\n",
+        "    [1, 2],\n",
+        "    [2, 3],\n",
+        "    [3, 3],\n",
+        "    [6, 7],\n",
+        "    [7, 8],\n",
+        "    [8, 8]\n",
+        "])\n",
+        "\n",
+        "# Target labels\n",
+        "y = np.array([0, 0, 0, 1, 1, 1])\n",
+        "\n",
+        "# Split the dataset\n",
+        "X_train, X_test, y_train, y_test = train_test_split(\n",
+        "    X, y, test_size=0.3, random_state=42\n",
+        ")\n",
+        "\n",
+        "# Create K-NN classifier\n",
+        "knn = KNeighborsClassifier(n_neighbors=3)\n",
+        "\n",
+        "# Train the model\n",
+        "knn.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict the output\n",
+        "y_pred = knn.predict(X_test)\n",
+        "\n",
+        "# Display results\n",
+        "print(\"Actual Values:\", y_test)\n",
+        "print(\"Predicted Values:\", y_pred)\n",
+        "\n",
+        "# Calculate accuracy\n",
+        "accuracy = accuracy_score(y_test, y_pred)\n",
+        "print(\"Accuracy:\", accuracy)\n",
+        "\n",
+        "# Predict a new sample\n",
+        "new_sample = np.array([[4, 5]])\n",
+        "result = knn.predict(new_sample)\n",
+        "\n",
+        "print(\"New Sample Prediction:\", result[0])\n"
+      ]
+    }
+  ]
+}
